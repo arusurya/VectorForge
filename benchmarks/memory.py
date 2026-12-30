@@ -14,6 +14,7 @@ def search(index, **kw):
     res = [{i for i, _ in index.search(q, 10, **kw)} for q in Q]
     return res, (time.perf_counter() - t) / len(Q) * 1000
 
+warm = HNSW(base.shape[1]); warm.add(range(100), base[:100]); search(warm)
 exact = BruteForce(base.shape[1]); exact.add(range(len(base)), base)
 truth, _ = search(exact)
 rows = []
