@@ -3,3 +3,5 @@ numba
 matplotlib
 pytest
 sentence-transformers  # demo only
+h5py
+datasets

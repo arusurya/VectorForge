@@ -7,6 +7,10 @@ A vector search engine from scratch: exact search, IVF and HNSW (Python, NumPy, 
     python -m benchmarks.run                 # synthetic data
     python -m benchmarks.run --data x.npy    # your own vectors (last 200 rows are queries)
 
+## Reproduce the SIFT results
+    python -m benchmarks.prepare_sift        # downloads about 500 MB, writes x.npy
+    python -m benchmarks.run --data x.npy
+    python -m benchmarks.memory --data x.npy
 ## Library
 ```python
 from vectorforge import HNSW, load
@@ -21,5 +25,7 @@ index.save("idx.vf"); index = load("idx.vf")
     python -m vectorforge search idx.vf queries.npy -k 5
 ## Demo
     python -m app.search_papers papers.csv   # columns: title, abstract
+Paper data: CShorten/ML-ArXiv-Papers on Hugging Face.
 
+    python -m app.make_papers                # writes papers.csv
 Demo video: ADD LINK
