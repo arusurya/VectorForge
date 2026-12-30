@@ -29,3 +29,21 @@ At N=100,000:
 - **Scale:** at N=1,000, HNSW with ef of 64 or more is slower than brute force, so an index is not worthwhile there.
 - **Default:** ef=64 is used, as it gave higher recall than ef=32 at almost the same measured latency.
 - **Timing noise:** latencies vary between runs, so small differences should not be read as meaningful.
+
+Smaller sizes:
+
+| N | Index | Setting | Recall@10 | Latency (ms) | Speedup | Build (s) | Memory (MB) |
+|---|---|---|---|---|---|---|---|
+| 1,000 | Brute force | exact | 1.000 | 0.030 | 1.0x | 0.00 | 0.5 |
+| 1,000 | IVF | nprobe=8 | 0.990 | 0.019 | 1.6x | 0.01 | 0.5 |
+| 1,000 | HNSW | ef=32 | 1.000 | 0.024 | 1.3x | 0.07 | 0.8 |
+| 10,000 | Brute force | exact | 1.000 | 0.160 | 1.0x | 0.00 | 5.1 |
+| 10,000 | IVF | nprobe=16 | 0.993 | 0.047 | 3.4x | 0.06 | 5.3 |
+| 10,000 | HNSW | ef=32 | 0.997 | 0.033 | 4.8x | 0.99 | 7.9 |
+
+## Limitations
+- Deletes are soft: memory is not freed, IDs cannot be reused, and HNSW search slows as deletions grow.
+- IVF trains centroids on the first batch only, so a tiny first batch gives very few clusters. Clustering uses L2 even for the dot metric.
+- Every insert copies the arrays, so many small inserts are slow.
+- Single-threaded, fully in memory, no quantization.
+- Reported memory counts NumPy arrays only, not the Python ID list and dictionary.

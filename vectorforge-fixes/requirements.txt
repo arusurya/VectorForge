@@ -1,7 +1,0 @@
-numpy
-numba
-matplotlib
-pytest
-h5py  # SIFT preparation only
-datasets  # demo data only
-sentence-transformers  # demo only

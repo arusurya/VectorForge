@@ -11,6 +11,7 @@ A vector search engine from scratch: exact search, IVF and HNSW (Python, NumPy, 
     python -m benchmarks.prepare_sift        # downloads about 500 MB, writes x.npy
     python -m benchmarks.run --data x.npy
     python -m benchmarks.memory --data x.npy
+
 ## Library
 ```python
 from vectorforge import HNSW, load
@@ -24,8 +25,9 @@ index.save("idx.vf"); index = load("idx.vf")
     python -m vectorforge build data.npy idx.vf --index HNSW --metric l2
     python -m vectorforge search idx.vf queries.npy -k 5
 ## Demo
-    python -m app.search_papers papers.csv   # columns: title, abstract
-Paper data: CShorten/ML-ArXiv-Papers on Hugging Face.
+Paper data: [CShorten/ML-ArXiv-Papers](https://huggingface.co/datasets/CShorten/ML-ArXiv-Papers).
 
     python -m app.make_papers                # writes papers.csv
+    python -m app.search_papers papers.csv   # columns: title, abstract
+
 Demo video: ADD LINK
